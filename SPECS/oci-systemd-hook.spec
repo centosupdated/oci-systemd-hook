@@ -5,18 +5,18 @@
 # https://github.com/projectatomic/oci-systemd-hook
 %global provider_prefix %{provider}.%{provider_tld}/%{project}/%{repo}
 %global import_path     %{provider_prefix}
-%global commit          337078c69ec80e0c2342f6f48974fc7b427b799a
+%global commit          671c428e61856f482cc1f2165c0cb73db865ff70
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 
-Name:           oci-systemd-hook
+Name:           %{repo}
 Epoch:          1
 Version:        0.1.4
-Release:        6.git%{shortcommit}%{?dist}
+Release:        9.git%{shortcommit}%{?dist}
 Summary:        OCI systemd hook for docker
 Group:          Applications/Text
 License:        GPLv3+
 URL:            https://%{import_path}
-Source0:        https://%{import_path}/archive/%{commit}/%{repo}-%{shortcommit}.tar.gz
+Source0:        https://%{import_path}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  pkgconfig(yajl)
@@ -29,7 +29,7 @@ Obsoletes:      %{name} <= 1.10.3-46
 OCI systemd hooks enable running systemd in a OCI runc/docker container.
 
 %prep
-%setup -q -n %{repo}-%{commit}
+%setup -q -n %{name}-%{commit}
 
 %build
 aclocal
@@ -46,12 +46,23 @@ make %{?_smp_mflags}
 %files
 %doc README.md
 %license LICENSE
-%{_mandir}/man1/oci-systemd-hook.1*
+%{_mandir}/man1/%{name}.1*
 %dir %{_libexecdir}/oci
 %dir %{_libexecdir}/oci/hooks.d
-%{_libexecdir}/oci/hooks.d/oci-systemd-hook
+%{_libexecdir}/oci/hooks.d/%{name}
 
 %changelog
+* Thu Jan 12 2017 Dan Walsh <dwalsh@redhat.com> - 1:0.1.4-9.git671c428
+- Resolves: #1412728
+- built commit 671c428
+
+* Tue Dec 20 2016 Lokesh Mandvekar <lsm5@redhat.com> - 1:0.1.4-8.git45455fe
+- Resolves: #1364237
+- built commit 45455fe
+
+* Tue Oct 25 2016 Frantisek Kluknavsky <fkluknav@redhat.com> - 1:0.1.4-7.gita9c551a
+- rebase
+
 * Tue Jul 05 2016 Lokesh Mandvekar <lsm5@redhat.com> - 1:0.1.4-6.git337078c
 - Resolves: #1355905
 - built commit 337078c
