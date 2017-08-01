@@ -5,22 +5,20 @@
 # https://github.com/projectatomic/oci-systemd-hook
 %global provider_prefix %{provider}.%{provider_tld}/%{project}/%{repo}
 %global import_path     %{provider_prefix}
-%global git0            https://github.com/projectatomic/oci-systemd-hook
-%global commit0          e533efa74e87f1141ef9602225407383b2f66590
-%global shortcommit0     %(c=%{commit0}; echo ${c:0:7})
+%global commit          e533efa74e87f1141ef9602225407383b2f66590
+%global shortcommit     %(c=%{commit}; echo ${c:0:7})
 
 Name:           %{repo}
 Epoch:          1
-Version:        0.1.7
-Release:        4.git%{shortcommit0}%{?dist}
+Version:        0.1.8
+Release:        4.1.git%{shortcommit}%{?dist}
 Summary:        OCI systemd hook for docker
 Group:          Applications/Text
 License:        GPLv3+
 URL:            https://%{import_path}
-Source0:        %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
+Source0:        https://%{import_path}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
 BuildRequires:  autoconf
 BuildRequires:  automake
-BuildRequires:  git
 BuildRequires:  pkgconfig(yajl)
 BuildRequires:  pkgconfig(libselinux)
 BuildRequires:  pkgconfig(mount)
@@ -31,7 +29,7 @@ Obsoletes:      %{name} <= 1.10.3-46
 OCI systemd hooks enable running systemd in a OCI runc/docker container.
 
 %prep
-%autosetup -Sgit -n %{name}-%{commit0}
+%setup -q -n %{name}-%{commit}
 
 %build
 aclocal
@@ -54,15 +52,17 @@ make %{?_smp_mflags}
 %{_libexecdir}/oci/hooks.d/%{name}
 
 %changelog
-* Wed Jun 14 2017 Lokesh Mandvekar <lsm5@redhat.com> - 1:0.1.7-4.gite533efa
-- Resolves: 1460610, #1460613, #1437817
+* Wed Jun 14 2017 Lokesh Mandvekar <lsm5@redhat.com> - 1:0.1.8-4.1.gite533efa
+- correct date in previous entry
+
+* Wed Jun 14 2017 Lokesh Mandvekar <lsm5@redhat.com> - 1:0.1.8-3.1.gite533efa
 - built commit e533efa
 
-* Mon Jun 05 2017 Frantisek Kluknavsky <fkluknav@redhat.com> - 1:0.1.7-3.git4e2da8c
-- rebase
+* Wed Jun 07 2017 Lokesh Mandvekar <lsm5@redhat.com> - 1:0.1.8-2.rhel74..gitd899a8e
+- modify release tag to clearly indicate rhel74
 
-* Thu Apr 06 2017 Lokesh Mandvekar <lsm5@redhat.com> - 1:0.1.7-2.git2788078
-- Resolves: #1439382
+* Tue Jun 6 2017 Dan Walsh <dwalsh@redhat.com> - 1:0.1.8-1.gitd899a8e
+- Fixes for running with user namespace
 
 * Wed Mar 29 2017 Dan Walsh <dwalsh@redhat.com> - 1:0.1.7-1.gitfe22236
 - rh-ulrich-o - Patch to allocate configData dynamically
