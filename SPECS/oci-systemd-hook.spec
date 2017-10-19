@@ -5,12 +5,12 @@
 # https://github.com/projectatomic/oci-systemd-hook
 %global provider_prefix %{provider}.%{provider_tld}/%{project}/%{repo}
 %global import_path     %{provider_prefix}
-%global commit          1e84754af7488331ee0353e6100ee2066defec23
+%global commit          1ba44c624342f601c45097db2abeb4d01f6b3053
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 
 Name:           %{repo}
 Epoch:          1
-Version:        0.1.12
+Version:        0.1.14
 Release:        1.git%{shortcommit}%{?dist}
 Summary:        OCI systemd hook for docker
 Group:          Applications/Text
@@ -50,8 +50,13 @@ make %{?_smp_mflags}
 %dir %{_libexecdir}/oci
 %dir %{_libexecdir}/oci/hooks.d
 %{_libexecdir}/oci/hooks.d/%{name}
+%dir %{_usr}/share/containers/oci/hooks.d
+%{_usr}/share/containers/oci/hooks.d/oci-systemd-hook.json
 
 %changelog
+* Thu Sep 21 2017 Frantisek Kluknavsky <fkluknav@redhat.com> - 1:0.1.14-1.git1ba44c6
+- rebase to 1ba44c624342f601c45097db2abeb4d01f6b3053
+
 * Tue Aug 08 2017 Lokesh Mandvekar <lsm5@redhat.com> - 1:0.1.12-1.git1e84754
 - Resolves: #1479510
 - sync version number with configure.ac
