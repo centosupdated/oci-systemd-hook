@@ -5,12 +5,12 @@
 # https://github.com/projectatomic/oci-systemd-hook
 %global provider_prefix %{provider}.%{provider_tld}/%{project}/%{repo}
 %global import_path     %{provider_prefix}
-%global commit          9b1e622c86cf738b404f89ee405803a0338ae9d7
+%global commit          c04483d32aaad351da14b3b42dfe1e9e69ffa974
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 
 Name:           %{repo}
 Epoch:          1
-Version:        0.1.14
+Version:        0.1.15
 Release:        2.git%{shortcommit}%{?dist}
 Summary:        OCI systemd hook for docker
 Group:          Applications/Text
@@ -54,6 +54,13 @@ make %{?_smp_mflags}
 %{_usr}/share/containers/oci/hooks.d/oci-systemd-hook.json
 
 %changelog
+* Thu Feb 01 2018 Frantisek Kluknavsky <fkluknav@redhat.com> - 1:0.1.15-2.gitc04483d
+- rebase to c04483d32aaad351da14b3b42dfe1e9e69ffa974
+
+* Thu Dec 21 2017 Dan Walsh <dwalsh@redhat.com> - 1:0.1.15-1.git
+- Fix issue with oci-systemd-hook running in user namespaces
+- fix json file to run container with proper stage field.
+
 * Mon Dec 11 2017 Frantisek Kluknavsky <fkluknav@redhat.com> - 1:0.1.14-2.git9b1e622
 - rebased to 9b1e622c86cf738b404f89ee405803a0338ae9d7
 
