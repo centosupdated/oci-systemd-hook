@@ -5,13 +5,13 @@
 # https://github.com/projectatomic/oci-systemd-hook
 %global provider_prefix %{provider}.%{provider_tld}/%{project}/%{repo}
 %global import_path     %{provider_prefix}
-%global commit          c04483d32aaad351da14b3b42dfe1e9e69ffa974
+%global commit          05bd9a0cceb8ad88a2815f25911f519162181def
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 
 Name:           %{repo}
 Epoch:          1
-Version:        0.1.15
-Release:        2.git%{shortcommit}%{?dist}
+Version:        0.1.16
+Release:        1.git%{shortcommit}%{?dist}
 Summary:        OCI systemd hook for docker
 Group:          Applications/Text
 License:        GPLv3+
@@ -54,6 +54,9 @@ make %{?_smp_mflags}
 %{_usr}/share/containers/oci/hooks.d/oci-systemd-hook.json
 
 %changelog
+* Mon Jun 04 2018 Frantisek Kluknavsky <fkluknav@redhat.com> - 1:0.1.16-1.git05bd9a0
+- rebase to 05bd9a0cceb8ad88a2815f25911f519162181def
+
 * Thu Feb 01 2018 Frantisek Kluknavsky <fkluknav@redhat.com> - 1:0.1.15-2.gitc04483d
 - rebase to c04483d32aaad351da14b3b42dfe1e9e69ffa974
 
