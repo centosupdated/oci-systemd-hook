@@ -5,12 +5,12 @@
 # https://github.com/projectatomic/oci-systemd-hook
 %global provider_prefix %{provider}.%{provider_tld}/%{project}/%{repo}
 %global import_path     %{provider_prefix}
-%global commit          83283a0b668947038d17527182c9926d04d602b3
+%global commit          3efe246c8cb51d6a846490190a94dffcf1c00b13
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 
 Name:           %{repo}
 Epoch:          1
-Version:        0.1.17
+Version:        0.1.18
 Release:        2.git%{shortcommit}%{?dist}
 Summary:        OCI systemd hook for docker
 Group:          Applications/Text
@@ -54,6 +54,15 @@ make %{?_smp_mflags}
 %{_usr}/share/containers/oci/hooks.d/oci-systemd-hook.json
 
 %changelog
+* Tue Nov 06 2018 Frantisek Kluknavsky <fkluknav@redhat.com> - 1:0.1.18-2.git3efe246
+- rebase
+
+* Fri Sep 14 2018 Dan Walsh <dwalsh@redhat.name> - 1:0.1.18-1.git38504cc
+- Fix location of journal in /run/log/journal
+
+* Thu Jul 26 2018 Dan Walsh <dwalsh@redhat.name> - 1:0.1.17-3.git87fb61e
+- Don't attempt to set SELinux labels, if it is disabled
+
 * Mon Jul 23 2018 Frantisek Kluknavsky <fkluknav@redhat.com> - 1:0.1.17-2.git83283a0
 - rebase to 83283a0b668947038d17527182c9926d04d602b3
 
